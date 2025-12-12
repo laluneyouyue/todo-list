@@ -16,6 +16,8 @@ int main(void)
     Task taskList[MAX_TASKS];   /* タスク配列 */
     int taskCount;			    /* 現在のタスク数 */
     int menuNum;                /* メインメニュー選択番号 */
+    int ret;
+    int buff;
 
     taskCount = 0;
 
@@ -25,9 +27,16 @@ int main(void)
     while (1) {
         ShowMenu();                 /* メインメニュー表示 */
 
-        scanf_s("%d", &menuNum);    /* ユーザーが入力 */
+        ret = scanf_s("%d", &menuNum);    /* ユーザーが入力 */
         printf("\n");
-        while (getchar() != '\n');  /* 改行コードを破棄 */
+
+        if (1 != ret) {                   /* エラーチェック */
+            printf("Invalid choice. Try again.\n");
+            while ((buff = getchar()) != '\n' && buff != EOF);  /* 不要なバッファを破棄 */
+            continue;
+        }
+
+        while ((buff = getchar()) != '\n' && buff != EOF);  /* 不要なバッファを破棄 */
 
         switch (menuNum) {
         case 1:

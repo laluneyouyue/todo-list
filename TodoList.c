@@ -95,7 +95,7 @@ void ListTask(Task list[], int count)
         printf("%d  ", list[i].id);         /* ID */
 
         if (1 == list[i].is_completed) {    /* 完了ステータス */
-            printf(" [×]    ");
+            printf(" [x]    ");
         }
         else {
             printf(" [ ]    ");
